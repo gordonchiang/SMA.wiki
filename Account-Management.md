@@ -1,5 +1,3 @@
-**WIP**
-
 User accounts and credentials are saved on the server in `users.db`. Users may register new accounts, login to an existing account (authentication), and delete an account.
 
 # User Credentials Database
@@ -21,7 +19,9 @@ If the username is unique, then the username, hashed password, and a randomly ge
 
 User input undergoes simple input validation client-side before being sent to the server.
 
-Username inputs are validated to not contain forbidden characters: `.`, `/`, `~`, and `\n`.
+Username inputs are validated to be alphanumeric only.
+
+Password inputs are validated to not contain forbidden characters (newline `\n` characters that could interfere with application message parsing), have a minimum length of 8 characters, and not match a password in a list of common passwords.
 
 ## Password Storage
 
