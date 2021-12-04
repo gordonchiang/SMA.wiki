@@ -10,5 +10,5 @@ WIP
 | Users are authenticated (i.e.,they should be guaranteed to talk to the right person)  | cell |
 | Message integrity must be assured | [Message Encryption](Message-Encryption) |
 | Users can plausibly deny having sent a message | [Message Encryption](Message-Encryption) |
-| Users can sign up for an account and also delete their account | cell |
+| Users can sign up for an account and also delete their account | [Account Management](Account-Management) |
 | SM must be implemented in Python | cell |
