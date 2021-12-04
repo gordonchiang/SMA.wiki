@@ -2,11 +2,11 @@ WIP
 
 # TLS
 
-How it works with TLS
+How it works with TLS + how server proves it's the server to a client (certs?)
 
 # Network Code
 
-The server and clients communicate with each other using TCP over TLS-secured sockets. Application messages are split into a header and a payload.
+The server and clients communicate with each other using TCP over TLS-secured sockets. Application messages are split into a header and a payload. Client-to-client interactions are relayed through the server encrypted.
 
 ## Header
 
@@ -33,3 +33,11 @@ Text messages are indicated by the `type: text` header. This tells the recipient
 Images must first be encoded into Base64 and then decoded into a UTF-8 string. This string proceeds to be treated as a text message like above, where it must be encrypted and go through another round of encoding and decoding to allow it to be appended to a plaintext header.
 
 Image messages are indicated by the `type: image` header. This tells the recipient client how to decode the string back for display. As an image, it must go through another round of decoding and encoding to be converted back into bytes. The bytes are loaded directly into memory when displayed to avoid needing to save the image on the disk.
+
+### Addressing
+
+To support user 1:1 messaging, the headers `from: <sender's username>` and `to: <recipient's username>` indicate the source and destination of a message, respectively. When a client sends an outgoing message, the `event: outgoing` header is used. When the server receives such a message, it builds a new header `event: incoming` and relays it to the recipient. The new header indicates to the recipient that it has received a message from another user.
+
+#### Authentication
+
+Users are authenticated with the server by logging in with their credentials [see Account Management](Account-Management). The server then relays messages based off of the username of logged in clients. Thus, when a user sends a message to another user, it can trust that the server correctly relays the message to the other user as both users have been authenticated.
