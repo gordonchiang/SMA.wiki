@@ -30,7 +30,7 @@ Text messages are indicated by the `type: text` header. This tells the recipient
 
 #### Images
 
-Images must first be encoded into Base64 and then decoded into a UTF-8 string. This string proceeds to be treated as a text message like above, where it must be encrypted and go through another round of encoding and decoding to allow it to be appended to a plaintext header.
+Images are first read from the filesystem as bytes. To be able to send an image in an application message, it must be in a string format. Images must first be encoded into Base64 and then decoded into a UTF-8 string. This string proceeds to be treated as a text message like above, where it must be encrypted and go through another round of encoding and decoding to allow it to be appended to a plaintext header.
 
 Image messages are indicated by the `type: image` header. This tells the recipient client how to decode the string back for display. As an image, it must go through another round of decoding and encoding to be converted back into bytes. The bytes are loaded directly into memory when displayed to avoid needing to save the image on the disk.
 
