@@ -1,6 +1,6 @@
 ## Installation and Usage
 
-Please [refer to the README.md](README.md) for instructions on how to run Secure Messaging Application.
+[Please refer to the README.md for instructions on how to run Secure Messaging Application](README.md).
 
 ## Documentation
 
