@@ -1,32 +1,23 @@
-Gordon — Today at 1:33 PM
-Here's what I'm thinking to get the server-side history:
+# Message Encryption
 
-1. bob is messaging alice
-2. bob sends a message encrypted with a shared message key to alice through the server
-3. alice decrypts the message with the shared message key and can see the plaintext message
-4. alice re-encrypts the message with an alice-only private key
-5. alice makes an API call to the server to save this encrypted message on the server
-6. if alice ever wants to view history, they will make an API request for the server to send the history to alice
-7. alice decrypts it with an alice-only private key to view it
+Messages are end-to-end encrypted with AESGCM and a shared key derived using Diffie-Hellman.
 
-I think a db like you did could work: query for chat history by using the sender and recipient fields. So if alice wants only history with bob, the query would be like SELECT * FROM chat_history WHERE (sender = 'alice' and recipient = 'bob') OR (sender = 'bob AND recipient = 'alice).
-For group chats, we could just delimit recipient fields? Like bob, charlie, etc. in the same field or something?Not sure about that
+## Diffie-Hellman Key Exchange
 
-Or a text file would work, but each individual chat would need its own text file I think. Could also do individual dbs but sounds crazier 
+When sending a message to another user, the Diffie-Hellman key exchange protocol is used to generate private and public key pairs for both the sender and the recipient for each message being sent. This ensures perfect forward secrecy since if the most recent key is exposed, one can be assured that previous messages cannot be decrypted using the same key. 
 
-To be more granular:
+The public keys are serialized into PEM keys and decoded into UTF-8 strings and exchanged with one another in order to proceed with Diffie-Hellman.
 
-1. bob is messaging alice
-2. bob encrypts a plaintext message to send to alice (1x encrypted with shared message key)
-3. bob encrypts the encrypted message and sends it to the server with bob-server key (2x encrypted)
-4. the server decrypts the encrypted message once with bob-server key (still 1x encrypted)
-5. the server re-encrypts the encrypted message to send it to alice with alice-server key (2x encypted)
-6. alice decypts it twice to get plaintext (alice-server key then bob-server key)
+## Message Encryption
 
-before this loop, bob and alice do diffie-helman over the server to get a shared message key that only they know 
+Once the sender of the message has received the recipient's public key, the sender can generate a shared key using their own private key along with the recipient's public key. The shared key is derived using HKDF (HMAC-based Extract-and-Expand Key Derivation Function), with the hash function being SHA-256.
 
-1. bob types out a message to alice and hits send (but doesn't actually send yet! must do diffie-helman first)
-2. bob does diffie-helman with alice and they both get shared keys
-3. the typed message finally gets encrypted and actually gets sent over the network
-4. the keys are deleted 
-Our idea of message keys were they were only good for one message, then you'd do Diffie-Helman again for the the next message to get a new message key, so we wouldn't store them
+The message is then encrypted using the shared key with AESGCM, which provides message encryption alongside message confidentiality and integrity. A single use 16-byte nonce is used for each message and is appended to the cipher.
+
+Because messages are encrypted using a shared key known to both the sender and the recipient, users can plausibly deny having sent a message.
+
+## Message Decryption
+
+Once the recipient has received the cipher, the recipient can generate a shared key using their own private key along with the sender's public key. The shared key is derived using HKDF, with the hash function being SHA-256.
+
+The cipher is then decrypted using the shared key with AESGCM. The nonce is extracted from the key, and the cipher can then be decrypted to the original message.
