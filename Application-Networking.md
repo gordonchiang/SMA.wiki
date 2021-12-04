@@ -1,8 +1,6 @@
-WIP
-
 # TLS
 
-How it works with TLS + how server proves it's the server to a client (certs?)
+**WIP**: How it works with TLS + how server proves it's the server to a client (certs?)
 
 # Network Code
 
