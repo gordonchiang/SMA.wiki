@@ -1,9 +1,8 @@
 Please [refer to the README.md](README.md) for instructions on how to run the Secure Messaging Application.
 
 See the below implementation notes for detailed technical specifications and explanations for how each requirement is implemented.
-
 | Requirements | Result | Implementation Notes |
-| ------ | ------ | ------ |
+|--------------|--------|----------------------|
 | SM must support 1:1 messaging ~~and may support group chats (that’s optional)~~ | 1:1 messaging supported | [Application Networking](Application-Networking) |
 | Text messages as well as pictures should be supported | Integrated GUI for displaying text and image messages | [Application Networking](Application-Networking) |
 | Message history is kept in encrypted form (at-rest encryption) | Message history is encrypted and stored locally | [Message History](Message-History) |
@@ -14,3 +13,5 @@ See the below implementation notes for detailed technical specifications and exp
 | Users can plausibly deny having sent a message | Messages are encrypted with AESGCM using a shared key which is known to both users allowing either to plausibly deny sending the message | [Message Encryption](Message-Encryption) |
 | Users can sign up for an account and also delete their account | Users can register a new account or delete an existing account with a username and password | [Account Management](Account-Management) |
 | SM must be implemented in Python | Secure Messaging Application is implemented in Python | [See README.md](README.md) |
+
+![DFD_visual](https://gitlab.csc.uvic.ca/courses/2021091/SENG360/teams/group-16/sm/-/raw/main/doc/DFD_visual.png)
