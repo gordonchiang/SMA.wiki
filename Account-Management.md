@@ -19,7 +19,9 @@ If the username is unique, then the username, hashed password, and a randomly ge
 
 ## Input Validation
 
-\\n, ., /, etc.
+User input undergoes simple input validation client-side before being sent to the server.
+
+Username inputs are validated to not contain forbidden characters: `.`, `/`, `~`, and `\n`.
 
 ## Password Storage
 
