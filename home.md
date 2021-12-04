@@ -1,6 +1,6 @@
 ## Installation and Usage
 
-[Please refer to the README.md for instructions on how to run Secure Messaging Application](README.md).
+[Please refer to the README.md for instructions on how to run Secure Messaging Application](https://gitlab.csc.uvic.ca/courses/2021091/SENG360/teams/group-16/sm/-/tree/main).
 
 ## Documentation
 
