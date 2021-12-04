@@ -1,4 +1,8 @@
-Please [refer to the README.md](README.md) for instructions on how to run the Secure Messaging Application.
+## Installation and Usage
+
+Please [refer to the README.md](README.md) for instructions on how to run Secure Messaging Application.
+
+## Documentation
 
 See the below implementation notes for detailed technical specifications and explanations for how each requirement is implemented.
 | Requirements | Result | Implementation Notes |
