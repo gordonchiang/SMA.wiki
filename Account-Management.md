@@ -23,6 +23,8 @@ Username inputs are validated to be alphanumeric only.
 
 Password inputs are validated to not contain forbidden characters (newline `\n` characters that could interfere with application message parsing), have a minimum length of 8 characters, and not match a password in a list of common passwords.
 
+The same input validation steps are performed server-side.
+
 ## Password Storage
 
 User passwords are salted and hashed server-side using [Scrypt](https://cryptography.io/en/latest/hazmat/primitives/key-derivation-functions/?highlight=PBKDF2#scrypt), a key derivation function which is recommended for password storage. Scrypt is configured with a derived key length of 32 bytes, a CPU/memory cost of 2\*\*14 (recommended minimum for interactive logins), a block size of 8, and a parallelization of 1. A 16-byte random salt is also used to generate the key derivation function.
