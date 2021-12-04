@@ -1,4 +1,4 @@
-User accounts and credentials are saved on the server in `users.db`. Users may register new accounts, login to an existing account (authentication), and delete an account.
+User accounts and credentials are saved on the server in `users.db`. Users may register new accounts, login to an existing account (authentication), and delete an account. User credentials are transmitted from client to server over TCP through a TLS-secure socket ([see Application Networking](Application-Networking))
 
 # User Credentials Database
 
