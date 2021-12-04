@@ -1,4 +1,4 @@
-WIP
+See the below implementation notes for detailed technical specifications and explanations for how each requirement is implemented.
 
 | Requirements | Implementation Notes |
 | ------ | ------ |
