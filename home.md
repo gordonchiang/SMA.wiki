@@ -2,6 +2,8 @@
 
 [Please refer to the README.md for instructions on how to run Secure Messaging Application](https://gitlab.csc.uvic.ca/courses/2021091/SENG360/teams/group-16/sm/-/tree/main).
 
+[A video demo of Secure Messaging Application in action can be found here](https://gitlab.csc.uvic.ca/courses/2021091/SENG360/teams/group-16/sm/-/blob/main/doc/Demo_Video.mp4).
+
 ## Documentation
 
 See the below implementation notes for detailed technical specifications and explanations for how each requirement is implemented.
