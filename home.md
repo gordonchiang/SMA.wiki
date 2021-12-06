@@ -22,4 +22,4 @@ See the below implementation notes for detailed technical specifications and exp
 | Users can sign up for an account and also delete their account | Users can register a new account or delete an existing account with a username and password | [Account Management](Account-Management) |
 | SM must be implemented in Python | Secure Messaging Application is implemented in Python | [See README.md and source code](https://gitlab.csc.uvic.ca/courses/2021091/SENG360/teams/group-16/sma) |
 
-High level DFD: ![Data Flow Diagram of the Application](https://gitlab.csc.uvic.ca/courses/2021091/SENG360/teams/group-16/sma/-/blob/main/doc/DFD_visual.png)
+High level DFD: ![Data Flow Diagram of the Application](https://gitlab.csc.uvic.ca/courses/2021091/SENG360/teams/group-16/sma/-/raw/main/doc/DFD_visual.png)
