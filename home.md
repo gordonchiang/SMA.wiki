@@ -1,6 +1,6 @@
 ## Installation and Usage
 
-[Please refer to the README.md for instructions on how to run Secure Messaging Application](https://gitlab.csc.uvic.ca/courses/2021091/SENG360/teams/group-16/sma).
+**[Please refer to the README.md for instructions on how to run Secure Messaging Application](https://gitlab.csc.uvic.ca/courses/2021091/SENG360/teams/group-16/sma)**.
 
 **Please refer to the [archived legacy Gitlab repo](https://gitlab.csc.uvic.ca/courses/2021091/SENG360/teams/group-16/sm-legacy) to view the project's activity history**. Secure Messaging Application moved repos because of a bug that prevented us from pushing changes to the legacy repo. The legacy repo was cloned to this repo--this repo is now the most up-to-date.
 
