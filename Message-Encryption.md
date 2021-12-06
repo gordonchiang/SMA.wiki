@@ -20,7 +20,7 @@ Once the sender has received the public key from the recipient, they can generat
 
 The message is then encrypted using the shared key with AESGCM, which provides message encryption alongside message confidentiality and integrity. A single use 16-byte nonce is used for each message and is appended to the encrypted message.
 
-Because messages are encrypted using a shared key known to both the sender and the recipient, users can plausibly deny having sent a message.
+Messeges are encrypted using a shared key known to both the sender and the recipient, so either user can plausibly deny having sent any particular message between them. Only the sender and recipient know the shared key, providing end-to-end encryption.
 
 # Message Decryption
 
@@ -28,4 +28,4 @@ Once the recipient has received the encrypted message, the recipient can generat
 
 The encrypted message is then decrypted using the shared key with AESGCM. The nonce is extracted from the key, and the cipher can then be decrypted to the original message.
 
-If the message was somehow tampered with, an error will be returned saying that the message was not authenticated.
+If the message was somehow tampered with, an error will be returned saying that the message was not authenticated, providing message integrity assurance.
