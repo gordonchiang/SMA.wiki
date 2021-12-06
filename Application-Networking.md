@@ -1,6 +1,6 @@
 # TLS
 
-**WIP**: How it works with TLS + how server proves it's the server to a client (certs?)
+TLS is used to provide security for the sockets. Upon server initialization, a private key is generated and used to generate a self-signed certificate, which are both saved to disk. The private key requires a passphrase `passphrase` to access. The client completes the TLS handshake with the server by using the self-signed certificate, which authenticates the server to the client and prevents a man-in-the-middle attack with a fake server. Once the TLS-secure client-server connection is established, all client-server connection is automatically encrypted with the default context ([see the Python ssl library](https://docs.python.org/3/library/ssl.html)). The client must authenticate itself to the server as a legitimate user by providing a valid username and password combination in the login menu before being able to access messaging capabilities.
 
 # Network Code
 
